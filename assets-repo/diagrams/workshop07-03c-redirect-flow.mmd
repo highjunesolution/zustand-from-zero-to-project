@@ -1,0 +1,17 @@
+flowchart LR
+  REQUEST["Guest เปิด /employees"]
+
+  REQUEST --> OLD_LOGIN["Flow เดิม: /login"]
+  OLD_LOGIN --> OLD_TARGET["/dashboard"]
+
+  REQUEST --> NEW_LOGIN["Flow ใหม่: /login<br/>state.from = /employees"]
+  NEW_LOGIN --> SUCCESS["Login สำเร็จ"]
+  SUCCESS --> NEW_TARGET["/employees"]
+
+  classDef start fill:#0f2942,stroke:#38bdf8,color:#e0f2fe
+  classDef old fill:#3f1d2e,stroke:#fb7185,color:#ffe4e6
+  classDef fresh fill:#12352f,stroke:#2dd4bf,color:#ccfbf1
+
+  class REQUEST start
+  class OLD_LOGIN,OLD_TARGET old
+  class NEW_LOGIN,SUCCESS,NEW_TARGET fresh

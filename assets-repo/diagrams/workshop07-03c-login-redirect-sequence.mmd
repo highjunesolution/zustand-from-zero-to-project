@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor Guest
+  participant Protected as ProtectedRoute
+  participant Login as LoginPage
+  participant Store as Zustand Auth Store
+  participant Router as React Router
+
+  Guest->>Protected: เปิด /employees?status=active
+  Protected->>Login: Navigate /login, state.from = requested URL
+  Login->>Store: login(credentials)
+  Store-->>Login: user + authenticated
+  Login->>Login: validate location.state.from
+  Login->>Router: navigate(redirectTo, replace)
+  Router-->>Guest: แสดง URL เดิม
