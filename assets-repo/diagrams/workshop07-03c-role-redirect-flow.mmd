@@ -1,0 +1,17 @@
+flowchart TD
+  GUEST["Guest เปิด /admin"] --> PROTECTED{"Authenticated?"}
+  PROTECTED -- "No" --> LOGIN["/login<br/>state.from = /admin"]
+  LOGIN --> ROLE{"Role หลัง Login"}
+  ROLE -- "ADMIN" --> ADMIN["/admin"]
+  ROLE -- "USER" --> GUARD["AdminRoute"]
+  GUARD --> FORBIDDEN["/forbidden"]
+
+  classDef guest fill:#172554,stroke:#60a5fa,color:#dbeafe
+  classDef decision fill:#422006,stroke:#fbbf24,color:#fef3c7
+  classDef allowed fill:#052e2b,stroke:#2dd4bf,color:#ccfbf1
+  classDef denied fill:#450a0a,stroke:#fb7185,color:#ffe4e6
+
+  class GUEST,LOGIN guest
+  class PROTECTED,ROLE,GUARD decision
+  class ADMIN allowed
+  class FORBIDDEN denied
