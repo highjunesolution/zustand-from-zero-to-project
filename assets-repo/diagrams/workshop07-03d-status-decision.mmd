@@ -1,0 +1,15 @@
+flowchart TD
+  REQUEST["GET /api/admin/summary"] --> SESSION{"มี Session User?"}
+  SESSION -- "No" --> UNAUTH["401 Unauthenticated"]
+  SESSION -- "Yes" --> ROLE{"Role = ADMIN?"}
+  ROLE -- "No: USER" --> FORBIDDEN["403 Forbidden"]
+  ROLE -- "Yes: ADMIN" --> SUCCESS["200 Admin Summary"]
+
+  classDef request fill:#172554,stroke:#60a5fa,color:#dbeafe
+  classDef decision fill:#422006,stroke:#fbbf24,color:#fef3c7
+  classDef denied fill:#450a0a,stroke:#fb7185,color:#ffe4e6
+  classDef allowed fill:#052e2b,stroke:#2dd4bf,color:#ccfbf1
+  class REQUEST request
+  class SESSION,ROLE decision
+  class UNAUTH,FORBIDDEN denied
+  class SUCCESS allowed

@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor Client
+  participant Express
+  participant Session as express-session
+  participant Auth as requiredAuth
+  participant Role as requireRole ADMIN
+  participant Handler as Admin Handler
+
+  Client->>Express: GET /api/admin/summary + Cookie
+  Express->>Session: โหลด Session
+  Session-->>Auth: req.session.user
+
+  alt ไม่มี Session User
+    Auth-->>Client: 401 Unauthenticated
+  else มี Session User
+    Auth->>Role: next()
+    Role->>Role: ตรวจ user.role
+    alt Role = ADMIN
+      Role->>Handler: next()
+      Handler-->>Client: 200 Admin Summary
+    else Role = USER
+      Role-->>Client: 403 Forbidden
+    end
+  end
