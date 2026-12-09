@@ -1,0 +1,18 @@
+@base_url = http://localhost:3001
+
+###
+POST {{base_url}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "demo@example.com",
+    "password": "workshop123"
+}
+
+###
+POST {{base_url}}/api/auth/logout
+
+
+###
+GET {{base_url}}/api/admin/summary
+Cookie: s%3AoymO_To5mfeasR05gNCp0Mh3IMgClazu.yIdnXLG%2FxjtcNJb9zmx4gOOyRlV2W%2BAxBtqXM1X1ZMk
