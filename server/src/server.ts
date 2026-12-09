@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import session from "express-session";
 import type { AuthUser } from "./types/auth.js";
+import { requiredAuth, requireRole } from "./middlewares/auth.middleware.js";
 declare module "express-session" {
   interface SessionData {
     user?: AuthUser;
@@ -123,6 +124,47 @@ app.post("/api/auth/logout", (req, res, next) => {
     return res.status(204).end();
   });
 });
+
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+}
+
+const employees: Employee[] = [
+  {
+    id: 1,
+    name: "Jirayu",
+    department: "MIS"
+  },
+  {
+    id: 2,
+    name: "James",
+    department: "PE"
+  },
+  {
+    id: 3,
+    name: "Tony",
+    department: "ACC"
+  }
+]
+
+app.get("/api/employees", requiredAuth, (req, res) =>{
+  res.setHeader("Cache-Control", "no-store");
+
+  return res.status(200).json({
+    employees
+  })
+});
+
+app.get("/api/admin/summary", requiredAuth, requireRole(["ADMIN"]), (req, res)=>{
+    res.setHeader("Cache-Control", "no-store");
+
+    return res.status(200).json({
+      totalEmployees: employees.length,
+      reportName: "Admin Summary (Demo)"
+    })
+})
 
 app.listen(PORT, "127.0.0.1", () => {
   console.log(`Server running at http://127.0.0.1:${PORT}`);
