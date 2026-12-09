@@ -92,7 +92,7 @@ app.post("/api/auth/login", (req, res, next) => {
   });
 });
 
-app.get("/api/auth/me", (req, res, next) => {
+app.get("/api/auth/me", requiredAuth, (req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
   const { user } = req.session;
 
@@ -163,6 +163,13 @@ app.get("/api/admin/summary", requiredAuth, requireRole(["ADMIN"]), (req, res)=>
     return res.status(200).json({
       totalEmployees: employees.length,
       reportName: "Admin Summary (Demo)"
+    })
+});
+
+app.get("/api/reports", requiredAuth, requireRole(["ADMIN", "USER"]), (req, res)=> {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(200).json({
+      reportName: "Workshop07.03.04 report"
     })
 })
 
