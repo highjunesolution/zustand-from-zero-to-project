@@ -19,6 +19,8 @@ interface AuthStore {
 
   login: (input: LoginInput) => Promise<boolean>;
   logout: () => Promise<void>;
+
+  sessionExpired: ()=>void;
 }
 
 const authStore: StateCreator<AuthStore> = (set, get) => ({
@@ -90,6 +92,14 @@ const authStore: StateCreator<AuthStore> = (set, get) => ({
       set({ logoutLoading: false });
     }
   },
+
+  sessionExpired: ()=>{
+    set({
+      user: null,
+      authStatus: "unauthenticated",
+      error: null,
+    });
+  }
 });
 
 export const useAuthStore = create<AuthStore>()(authStore);

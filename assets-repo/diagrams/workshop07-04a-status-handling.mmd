@@ -1,0 +1,16 @@
+flowchart TD
+  RESPONSE{"ผลจาก Protected API"}
+  RESPONSE -- "200" --> DATA["แสดงข้อมูล"]
+  RESPONSE -- "401" --> RESET["sessionExpired()"]
+  RESET --> LOGIN["ProtectedRoute → /login"]
+  RESPONSE -- "403" --> DENIED["แสดง Permission denied<br/>ยัง Login อยู่"]
+  RESPONSE -- "5xx / Network" --> ERROR["แสดง Error<br/>ยังไม่ตัดสินว่า Logout"]
+
+  classDef decision fill:#422006,stroke:#fbbf24,color:#fef3c7
+  classDef success fill:#052e2b,stroke:#2dd4bf,color:#ccfbf1
+  classDef auth fill:#450a0a,stroke:#fb7185,color:#ffe4e6
+  classDef error fill:#172554,stroke:#60a5fa,color:#dbeafe
+  class RESPONSE decision
+  class DATA success
+  class RESET,LOGIN,DENIED auth
+  class ERROR error

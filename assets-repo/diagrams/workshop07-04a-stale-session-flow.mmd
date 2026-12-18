@@ -1,0 +1,16 @@
+flowchart LR
+  LOGIN["Login สำเร็จ"] --> STATE["Zustand<br/>authenticated"]
+  LOGIN --> SESSION["Server Session<br/>ยังใช้งานได้"]
+  SESSION --> TIME["เวลาผ่านไป"]
+  TIME --> EXPIRED["Session หมดอายุ"]
+  STATE --> STALE["Client State<br/>ยังเป็น authenticated"]
+  EXPIRED --> REQUEST["เรียก Protected API"]
+  STALE --> REQUEST
+  REQUEST --> R401["401 Unauthenticated"]
+
+  classDef client fill:#172554,stroke:#60a5fa,color:#dbeafe
+  classDef server fill:#052e2b,stroke:#2dd4bf,color:#ccfbf1
+  classDef warning fill:#450a0a,stroke:#fb7185,color:#ffe4e6
+  class LOGIN,STATE,STALE client
+  class SESSION,TIME server
+  class EXPIRED,REQUEST,R401 warning

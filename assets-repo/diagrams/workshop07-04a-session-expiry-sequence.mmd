@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor User
+  participant Page as AdminPage
+  participant API as adminService
+  participant Server as Express API
+  participant Store as Zustand Auth Store
+  participant Route as ProtectedRoute
+
+  User->>Page: กด Reload Admin Summary
+  Page->>API: getAdminSummaryApi()
+  API->>Server: GET /api/admin/summary + Cookie
+  Server-->>API: 401 Unauthenticated
+  API-->>Page: throw ApiHttpError(401)
+  Page->>Store: sessionExpired()
+  Store->>Store: user = null<br/>authStatus = unauthenticated
+  Store-->>Route: Subscriber ได้ State ใหม่
+  Route-->>User: Redirect ไป /login<br/>พร้อม state.from

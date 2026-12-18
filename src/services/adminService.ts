@@ -1,3 +1,5 @@
+import { ApiHttpError } from "./ApiHttpError";
+
 export interface AdminSummary {
   totalEmployees: number;
   reportName: string;
@@ -11,15 +13,18 @@ export async function getAdminSummaryApi(): Promise<AdminSummary> {
   });
 
   if (response.status === 401) {
-    throw new Error("Authentication required");
+    throw new ApiHttpError(401, "Session expired");
   }
 
   if(response.status === 403) {
-    throw new Error("Permission denied");
+    throw new ApiHttpError(403, "Permission denied");
   }
 
   if(!response.ok) {
-    throw new Error(`Request failed: ${response.status}`);
+    throw new ApiHttpError(
+      response.status,
+      "Unable to load admin summary"
+    )
   }
 
   const data = (await response.json()) as AdminSummary;
